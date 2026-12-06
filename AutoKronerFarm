@@ -1,7 +1,7 @@
 local SoloFarm = true
 local KittyClockInSolo = true
-local CollectMoney = true
-local TimeOutKill = true
+local CollectMoney = false
+local TimeOutKill = false
 
 local Currency = {
 	MinCurrency = 0,
@@ -51,9 +51,8 @@ if game.PlaceId == 12411473842 then
 	WaitFiles(game.ReplicatedStorage.Events, "CreateLobby")
 	WaitFiles(game.ReplicatedStorage.Events, "InvitePlayer")
 	
-	task.delay(750, function()
+	task.delay(30, function()
 		print("TimeOut. Attempt to rejoin")
-		
 		while true do
 			local PlayerLobby = game.ReplicatedStorage.ActiveLobbies:FindFirstChild(game.Players.LocalPlayer.Name)
 
@@ -772,8 +771,7 @@ function FindMoney()
 	for _, Money in Main.GameplayFolder:GetDescendants() do
 		if Money:FindFirstChild("ProxyPart")
 			and Money:GetAttribute("InteractionType")
-			and (type(Money:GetAttribute("Amount")) == "number" and Money:GetAttribute("Amount") >= Currency.MinCurrency)
-			and Money.Name ~= "Blueprint" then
+			and (type(Money:GetAttribute("Amount")) == "number" and Money:GetAttribute("Amount") >= Currency.MinCurrency) then
 			Currency.CurrentProxyPart = Money.ProxyPart
 			Currency.CurrentProxyPartCFrame = Money.ProxyPart.CFrame
 			return
