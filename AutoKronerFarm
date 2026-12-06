@@ -1,6 +1,6 @@
 local SoloFarm = true
 local KittyClockInSolo = true
-local CollectMoney = true
+local CollectMoney = false
 local TimeOutKill = false
 
 local Currency = {
