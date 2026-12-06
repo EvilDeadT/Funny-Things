@@ -1057,7 +1057,7 @@ function RoomStats()
 							RoomSkip.LockRemoteFunction = LockRemoteFunction
 						end
 						if Exit ~= nil then
-							if Exit.Value.Name == "ModifierEnding" then
+							if Exit.Value.Name == "ModifierEnding" or Exit.Value.Name == "BPlotEnding" then
 								if Exit.Value:FindFirstChild("Interactables") then
 									if Exit.Value.Interactables:FindFirstChild("EndRun") then
 										if Exit.Value.Interactables.EndRun:FindFirstChild("Highlight") then
@@ -1327,7 +1327,7 @@ game:GetService("RunService").RenderStepped:Connect(function()
 			if RoomSkip.Exit ~= nil then
 				if RoomSkip.Exit.Value:GetAttribute("SpecialTag") == "BoardPuzzle" and RoomSkip.PipeRoomStatus == "Idle" then
 					ChangePipes(RoomSkip.Exit.Value)
-				elseif RoomSkip.Exit.Value.Name == "ModifierEnding" then
+				elseif RoomSkip.Exit.Value.Name == "ModifierEnding" or RoomSkip.Exit.Value.Name == "BPlotEnding" then
 					if RoomSkip.EndRunButtonHighlight ~= nil and RoomSkip.EndRunButtonHighlightPrompt ~= nil then
 						ScriptActionNow = "Run Finish"
 						PromptInFrontOfCamera(RoomSkip.EndRunButtonHighlight, 7)
